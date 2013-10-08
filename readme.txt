@@ -4,7 +4,7 @@ Donate link: http://dannyvankooten.com/donate/
 Tags: mailchimp, newsletter, mailinglist, email, email list, form, widget form, sign-up form, subscribe form, comments, comment form, mailchimp widget, buddypress, multisite
 Requires at least: 3.1
 Tested up to: 3.6.1
-Stable tag: 1.2.4
+Stable tag: 1.2.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,7 +18,11 @@ Want to get more email subscribers for your MailChimp lists? This plugin will be
 
 Easily build sign-up forms and then add them to your posts, pages and widget areas by using a simple shortcode `[mc4wp-form]`. 
 
-Add "sign up to our newsletter" checkboxes to your comment form, registration form or other forms, making subscribing to your list(s) effortless for your visitors.  
+Add "sign up to our newsletter" checkboxes to your comment form, registration form or other forms, making subscribing to your list(s) effortless for your visitors. 
+
+> MailChimp for WP comes with a premium version.
+> Create (multiple) beautiful highly converting AJAX powered forms, absolutely no HTML or CSS knowledge required!
+> *[Upgrade to MailChimp for WordPress Pro now >>](http://dannyvankooten.com/wordpress-plugins/mailchimp-for-wordpress/)*
 
 **Plugin Features**
 
@@ -28,16 +32,16 @@ Add "sign up to our newsletter" checkboxes to your comment form, registration fo
 * Uses the MailChimp API, superfast and reliable. Also, visitors never have to leave your website to subscribe.
 * Configuring is easy, all you need is your MailChimp API key.
 
-**Premium Plugin Features**
+**Premium Features**
 
 * Form designer, design beautiful sign-up forms from your admin panel. No CSS knowledge required.
-* (Multiple) AJAX powered sign-up forms, so the page doesn't have to reload after submitting.
-* All MailChimp list fields or interest groupings can be added to your forms using the field wizard. No HTML knowledge required.
-* Reports. Gain insights in when, where and how your visitors subscribe with the subscribers log and beautiful statistical charts. 
-* Built-in integration with WooCommerce and Easy Digital Downloads for adding sign-up checkboxes to your checkout forms.
-* Priority support
+* (Multiple) AJAX powered sign-up forms (no page reload after submitting).
+* Unlocked field wizard containing all your list fields and interest groupings. No HTML knowledge required.
+* Reports. Gain insights in when, where and how your visitors subscribe with the subscribers log and beautiful statistical charts.
+* Built-in integration with WooCommerce and Easy Digital Downloads.
+* Priority support.
 
-[More information about MailChimp for WordPress Pro >>](http://dannyvankooten.com/wordpress-plugins/mailchimp-for-wordpress/)
+[More information](http://dannyvankooten.com/wordpress-plugins/mailchimp-for-wordpress/) | [Screenshots](http://dannyvankooten.com/wordpress-plugins/mailchimp-for-wordpress/screenshots/) | [Demo](http://dannyvankooten.com/wordpress-plugins/mailchimp-for-wordpress/demo-sign-up-forms/) | [Upgrade now >>](http://dannyvankooten.com/wordpress-plugins/mailchimp-for-wordpress/)
 
 = MailChimp Sign-Up Form =
 The plugin comes with an easy to way to build sign-up forms for your MailChimp lists. Add as many fields as you like and customize labels, placeholders, initial values etcetera in a simple way. Visitors never have to leave your website to subscribe to your MailChimp lists. Big plus!
@@ -78,7 +82,7 @@ Yes, there is and it is awesome. Pro features include:
 1. Custom checkbox labels
 1. Priority support
 
-[More information about MailChimp for WordPress Pro](http://dannyvankooten.com/wordpress-plugins/mailchimp-for-wordpress/)
+[More information](http://dannyvankooten.com/wordpress-plugins/mailchimp-for-wordpress/) | [Screenshots](http://dannyvankooten.com/wordpress-plugins/mailchimp-for-wordpress/screenshots/) | [Demo](http://dannyvankooten.com/wordpress-plugins/mailchimp-for-wordpress/demo-sign-up-forms/)
 
 = The form shows a success message but subscribers are not added to my list(s)? =
 If the form shows a success message, it means the sign-up succeeded. Always. MailChimp could have a slight delay sending the confirmation email though, just be patient.
@@ -162,6 +166,9 @@ Your theme folder can be found by browsing to `/wp-content/themes/your-theme-nam
 
 
 == Changelog ==
+
+= 1.2.5 =
+* Fixed `undefined function mc4wp_replace_variables` fatal error when using Quick Cache plugin.
 
 = 1.2.4 =
 * Improved: code performance improvements
