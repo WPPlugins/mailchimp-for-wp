@@ -4,7 +4,7 @@ Donate link: http://dannyvankooten.com/donate/
 Tags: mailchimp, newsletter, mailinglist, email, email list, form, widget form, sign-up form, subscribe form, comments, comment form, mailchimp widget, buddypress, multisite
 Requires at least: 3.1
 Tested up to: 3.6.1
-Stable tag: 1.2.3
+Stable tag: 1.2.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,35 +14,30 @@ The best MailChimp plugin to get more email subscribers. Easily add sign-up form
 
 = MailChimp for WordPress =
 
-Want to get more email subscribers for your MailChimp lists? This plugin will be a BIG help by showing sign-up forms and sign-up checkboxes on your WordPress website.
+Want to get more email subscribers for your MailChimp lists? This plugin will be a BIG help by adding sign-up forms and sign-up checkboxes to your WordPress website.
 
 Easily build sign-up forms and then add them to your posts, pages and widget areas by using a simple shortcode `[mc4wp-form]`. 
 
 Add "sign up to our newsletter" checkboxes to your comment form, registration form or other forms, making subscribing to your list(s) effortless for your visitors.  
 
-*This plugin has a premium version: [upgrade to MailChimp for WordPress Pro now >>](http://dannyvankooten.com/wordpress-plugins/mailchimp-for-wordpress/)*
-
 **Plugin Features**
 
-* Create a highly customizable sign-up form and show it in your posts, pages and widgets by using a simple shortcode `[mc4wp-form]`
+* Easily create a highly customizable sign-up form and show it in your posts, pages and widgets by using a simple shortcode `[mc4wp-form]`
 * Add a "sign-up to our newsletter" checkbox to ANY form you like, like your comment form.
 * Built-in integration with [BuddyPress](http://buddypress.org/) and WordPress MultiSite registration forms, [bbPress](http://bbpress.org/) new topic and new reply forms and [Contact Form 7](http://contactform7.com/) forms. You can add sign-up checkboxes to these forms with 1 simple click.
-* Create sign-up forms in an easy but higly customizable way.
-* SPAM protection, no "fake" subscribers will be added to your lists.
 * Uses the MailChimp API, superfast and reliable. Also, visitors never have to leave your website to subscribe.
 * Configuring is easy, all you need is your MailChimp API key.
 
 **Premium Plugin Features**
 
-* Form CSS designer, design beautiful sign-up forms from your admin panel. Absolutely no CSS knowledge required.
-* AJAX powered sign-up forms, so the page doesn't have to reload after submitting.
-* Multiple sign-up forms, for multiple lists.
-* All MailChimp list fields or interest groupings can be added to your forms using the field wizard.
+* Form designer, design beautiful sign-up forms from your admin panel. No CSS knowledge required.
+* (Multiple) AJAX powered sign-up forms, so the page doesn't have to reload after submitting.
+* All MailChimp list fields or interest groupings can be added to your forms using the field wizard. No HTML knowledge required.
 * Reports. Gain insights in when, where and how your visitors subscribe with the subscribers log and beautiful statistical charts. 
-* Built-in integration with [WooCommerce](http://www.woocommerce.com/) and [Easy Digital Downloads](https://easydigitaldownloads.com?ref=2123) for adding sign-up checkboxes to your checkout forms.
-* Premium support
+* Built-in integration with WooCommerce and Easy Digital Downloads for adding sign-up checkboxes to your checkout forms.
+* Priority support
 
-[Upgrade to MailChimp for WordPress Pro now >>](http://dannyvankooten.com/wordpress-plugins/mailchimp-for-wordpress/)
+[More information about MailChimp for WordPress Pro >>](http://dannyvankooten.com/wordpress-plugins/mailchimp-for-wordpress/)
 
 = MailChimp Sign-Up Form =
 The plugin comes with an easy to way to build sign-up forms for your MailChimp lists. Add as many fields as you like and customize labels, placeholders, initial values etcetera in a simple way. Visitors never have to leave your website to subscribe to your MailChimp lists. Big plus!
@@ -68,7 +63,7 @@ Check out more [WordPress plugins](http://dannyvankooten.com/wordpress-plugins/)
 1. Select at least one list to subscribe visitors to.
 1. (Optional) Select to which forms the sign-up checkbox should be added.
 1. (Optional) Create a form and show it in your posts, pages or text widgets using the shortcode `[mc4wp-form]`.
-1. (Optional) If you like the plugin, upgrade to [MailChimp for WordPress Pro](dannyvankooten.com/wordpress-plugins/mailchimp-for-wordpress/) for an even better plugin or donate a beer. Much appreciated!
+1. (Optional) If you like the plugin, upgrade to [MailChimp for WordPress Pro](dannyvankooten.com/wordpress-plugins/mailchimp-for-wordpress/) for an even better plugin.
 
 == Frequently Asked Questions ==
 
@@ -76,39 +71,39 @@ Check out more [WordPress plugins](http://dannyvankooten.com/wordpress-plugins/)
 Yes, there is and it is awesome. Pro features include:
 
 1. (Multiple) AJAX Sign-up Forms (so the page doesn't reload after clicking the submit button)
-1. Create beautiful forms from your admin panel with the Form CSS Designer.
+1. Create beautiful forms from your admin panel with the Form Designer. No CSS knowledge required!
 1. Reports, learn when, where and how your visitors subscribed. 
 1. The form field wizard makes it easy to add your MailChimp list fields to your sign-up forms.
 1. Sign-up checkbox integration with WooCommerce and Easy Digital Downloads
 1. Custom checkbox labels
-1. Premium support
+1. Priority support
 
 [More information about MailChimp for WordPress Pro](http://dannyvankooten.com/wordpress-plugins/mailchimp-for-wordpress/)
 
 = The form shows a success message but subscribers are not added to my list(s)? =
-If the form shows a success message, it means the sign-up succeeded. 100%. MailChimp could have a slight delay sending the confirmation email though, just be patient.
+If the form shows a success message, it means the sign-up succeeded. Always. MailChimp could have a slight delay sending the confirmation email though, just be patient.
 
 = How can I style the sign-up form? =
-You can use CSS to style the sign-up form. Use the following CSS selectors.
+You can use CSS rules to style the sign-up form, use the following CSS selectors to target the various form elements.
 
 `
-form.mc4wp-form{ ... } /* the form element */
-form.mc4wp-form p { ... } /* form paragraphs */
-form.mc4wp-form label { ... } /* labels */
-form.mc4wp-form input { ... } /* input fields */
-form.mc4wp-form input[type="checkbox"] { ... } /* checkboxes */
-form.mc4wp-form input[type="submit"] { ... } /* submit button */
-form.mc4wp-form .mc4wp-alert { ... } /* success & error messages */
-form.mc4wp-form .mc4wp-success { ... } /* success message */
-form.mc4wp-form .mc4wp-error { ... } /* error messages */
+.mc4wp-form { ... } /* the form element */
+.mc4wp-form p { ... } /* form paragraphs */
+.mc4wp-form label { ... } /* labels */
+.mc4wp-form input { ... } /* input fields */
+.mc4wp-form input[type="checkbox"] { ... } /* checkboxes */
+.mc4wp-form input[type="submit"] { ... } /* submit button */
+.mc4wp-alert { ... } /* success & error messages */
+.mc4wp-success { ... } /* success message */
+.mc4wp-error { ... } /* error messages */
 ` 
 
-Just add your CSS rules to the end of your theme stylesheet, **/wp-content/themes/your-theme-name/style.css**.
+Add your custom CSS rules to the end of your theme stylesheet, **/wp-content/themes/your-theme-name/style.css**. Do not add them to the plugin stylesheet as they will be automatically overwritten on the next plugin update.
 
-[Upgrade to MailChimp for WordPress Pro to use the form CSS designer to create beautiful sign-up forms >>](http://dannyvankooten.com/wordpress-plugins/mailchimp-for-wordpress/)
+[PS: The form designer in Pro creates the CSS rules for you >>](http://dannyvankooten.com/wordpress-plugins/mailchimp-for-wordpress/)
 
 = Where can I find my MailChimp API key? =
-[http://kb.mailchimp.com/article/where-can-i-find-my-api-key](http://kb.mailchimp.com/article/where-can-i-find-my-api-key)
+[Here](http://kb.mailchimp.com/article/where-can-i-find-my-api-key)
 
 = How to add a sign-up checkbox to my Contact Form 7 forms? =
 Use the following shortcode to render a sign-up checkbox in your CF7 forms. 
@@ -167,8 +162,17 @@ Your theme folder can be found by browsing to `/wp-content/themes/your-theme-nam
 
 
 == Changelog ==
+
+= 1.2.4 =
+* Improved: code performance improvements
+* Improved: added `mc4wp_get_form()` for an easier shortcode callback. Useful to [add a sign-up form to the end of your posts](http://dannyvankooten.com/2577/add-mailchimp-sign-up-form-end-of-posts/).
+* Improved default CSS
+* Improved: checkbox debug message only shows to WP Administrators when JavaScript is disabled
+* Added: form nonce for better security
+* Fix: CSS issue where the form caused a huge sidebar gap in some themes.
+
 = 1.2.3 =
-* Fixed: certain MailChimp fields not showing up in "Add field" dropdown.
+* Fixed: bug where some MailChimp fields were not showing in the field wizard / add field tool.
 
 = 1.2.2 =
 * Fixed sending extra list fields when integrating with third-party forms like Contact Form 7
@@ -327,8 +331,8 @@ Your theme folder can be found by browsing to `/wp-content/themes/your-theme-nam
 
 == Upgrade Notice ==
 
-= 1.2.3 =
-Bugfix. Fixes the absence of certain fields from the "Add field" dropdown when building your sign-up form.
+= 1.2.5 =
+Fixed CSS issue where the form caused a hue gap in the sidebar for some themes.
 
 = 1.1.1 =
 Bugfix for BuddyPress sites
