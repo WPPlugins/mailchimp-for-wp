@@ -1,13 +1,26 @@
 <?php
 
 class MC4WP_Lite_Form {
+	private static $instance = null;
 	private $form_instance_number = 1;
 	private $error = null;
 	private $success = false;
 	private $submitted_form_instance = 0;
 
-	public function __construct() {
-		$opts = $this->get_options();
+	public static function init() {
+		if(self::$instance) {
+			throw new Exception("Already initialized");
+		} else {
+			self::$instance = new self;
+		}
+	}
+
+	public static function instance() {
+		return self::$instance;
+	}
+
+	private function __construct() {
+		$opts = mc4wp_get_options('form');
 
 		if($opts['css']) {
 			add_filter('mc4wp_stylesheets', array($this, 'add_stylesheets'));
@@ -34,13 +47,8 @@ class MC4WP_Lite_Form {
 		wp_register_script( 'mc4wp-placeholders', plugins_url('mailchimp-for-wp/assets/js/placeholders.min.js'), array(), MC4WP_LITE_VERSION, true );
 	}
 
-	public function get_options() {
-		$options = MC4WP_Lite::instance()->get_options();
-		return $options['form'];
-	}
-
 	public function add_stylesheets($stylesheets) {
-		$opts = $this->get_options();
+		$opts = mc4wp_get_options('form');
 
 		$stylesheets['form'] = 1;
 
@@ -53,7 +61,7 @@ class MC4WP_Lite_Form {
 	}
 
 	public function output_form( $atts, $content = null ) {
-		$opts = $this->get_options();
+		$opts = mc4wp_get_options('form');
 
 		if ( !function_exists( 'mc4wp_replace_variables' ) ) {
 			include_once MC4WP_LITE_PLUGIN_DIR . 'includes/template-functions.php';
@@ -65,7 +73,7 @@ class MC4WP_Lite_Form {
 		if ( $this->success ) $css_classes .= 'mc4wp-form-success ';
 
 		$content = "\n<!-- Form by MailChimp for WordPress plugin v". MC4WP_LITE_VERSION ." - http://dannyvankooten.com/mailchimp-for-wordpress/ -->\n";
-		$content .= '<form method="post" action="'. mc4wp_get_current_url() .'#mc4wp-form-'. $this->form_instance_number .'" id="mc4wp-form-'.$this->form_instance_number.'" class="mc4wp-form form'.$css_classes.'">';
+		$content .= '<form method="post" action="'. mc4wp_get_current_url() .'" id="mc4wp-form-'.$this->form_instance_number.'" class="mc4wp-form form'.$css_classes.'">';
 
 		// maybe hide the form
 		if ( !( $this->success && $opts['hide_after_success'] ) ) {
@@ -90,7 +98,7 @@ class MC4WP_Lite_Form {
 				$content .= '<div class="mc4wp-alert mc4wp-success">' . __( $opts['text_success'] ) . '</div>';
 			} elseif ( $this->error ) {
 
-				$api = MC4WP_Lite::api();
+				$api = mc4wp_get_api();
 				$e = $this->error;
 
 				if ( $e == 'already_subscribed' ) {
@@ -131,7 +139,7 @@ class MC4WP_Lite_Form {
 	}
 
 	public function submit() {
-		$opts = $this->get_options();
+		$opts = mc4wp_get_options('form');
 		$this->submitted_form_instance = (int) $_POST['mc4wp_form_instance'];
 
 		if ( !isset( $_POST['mc4wp_form_nonce'] ) || !wp_verify_nonce( $_POST['mc4wp_form_nonce'], '_mc4wp_form_nonce' ) ) {
@@ -273,8 +281,8 @@ class MC4WP_Lite_Form {
 	}
 
 	public function subscribe( $email, array $merge_vars = array() ) {
-		$api = MC4WP_Lite::api();
-		$opts = $this->get_options();
+		$api = mc4wp_get_api();
+		$opts = mc4wp_get_options('form');
 
 		$lists = $opts['lists'];
 
@@ -327,28 +335,41 @@ class MC4WP_Lite_Form {
 	}
 
 	public function print_scroll_js() {
-		?><script type="text/javascript"> (function(){if(undefined==window.jQuery){return}var e=window.jQuery,t=window.location.hash;if(t.substring(1,12)=="mc4wp-form-"){var n=e(t);if(!n.length){return false}var r=n.offset().top,i=(e(window).innerHeight()-n.outerHeight())/2;r=i>0?r-i:r;if(r>0){var s=500+r;e("html,body").animate({scrollTop:r},s)}return false}})()</script><?php 
-		/*
-			(function() {
-				if ( undefined == window.jQuery ) { return; }
-				var $ = window.jQuery, hash = window.location.hash;
-			    if (hash.substring(1, 12) == 'mc4wp-form-') {
-				    var $target = $(hash);
-				    if(!$target.length) { return false; }
+		$form_id = $_POST['mc4wp_form_instance'];
+		?><script type="text/javascript">(function(){var e=document.getElementById("mc4wp-form-<?php echo esc_js($form_id); ?>");if(!e){return}var t=0;var n=e;var r=window.innerHeight;if(n.offsetParent){do{t+=n.offsetTop}while(n=n.offsetParent)}else{t=e.offsetTop}if(r>e.clientHeight){t=t-(r-e.clientHeight)/2}if(window.jQuery!==undefined){var i=500+t;jQuery("html, body").animate({scrollTop:t},i)}else{window.scrollTo(0,t)}})()</script><?php
+		/*?><script>
+		(function() {
+			var element = document.getElementById('mc4wp-form-<?php echo esc_js($form_id); ?>');
 
-				    var yOffset = $target.offset().top, substract = (($(window).innerHeight() - $target.outerHeight()) / 2);
-					yOffset = (substract > 0) ? yOffset - substract : yOffset;
+			if(!element) { 
+				return; 
+			}
 
-					if(yOffset > 0) {
-						var animationTime = (500 + yOffset);
-						$('html,body').animate({ scrollTop: yOffset }, animationTime);
-					}
+			var scrollToHeight = 0;
+			var obj = element;
+			var windowHeight = window.innerHeight;
 
-				    return false;
-			   	}
-			})(); */ ?>
-		
-		<?php
+		    if (obj.offsetParent) {
+		        do {
+		            scrollToHeight += obj.offsetTop;
+		       } while (obj = obj.offsetParent);
+		    } else {
+		    	scrollToHeight = element.offsetTop;
+		    }
+
+			if(windowHeight > element.clientHeight) {
+				scrollToHeight = scrollToHeight - ((windowHeight - element.clientHeight) / 2);
+			}
+			
+			if(window.jQuery !== undefined) {
+				var animationTime = (500 + scrollToHeight);
+				jQuery('html, body').animate({ scrollTop: scrollToHeight }, animationTime);
+			} else {
+				window.scrollTo(0, scrollToHeight);
+			}
+		})();
+		</script>		
+		<?php*/
 	}
 
 }

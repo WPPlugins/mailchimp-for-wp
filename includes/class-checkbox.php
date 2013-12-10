@@ -3,10 +3,23 @@
 class MC4WP_Lite_Checkbox
 {
 	private $showed_checkbox = false;
+	private static $instance = null;
 
-	public function __construct()
+	public static function init() {
+		if(self::$instance) {
+			throw new Exception("Already initialized");
+		} else {
+			self::$instance = new self;
+		}
+	}
+
+	public static function instance() {
+		return self::$instance;
+	}
+
+	private function __construct()
 	{
-		$opts = $this->get_options();
+		$opts = mc4wp_get_options('checkbox');
 
 		add_action('init', array($this, 'on_init')); 
 
@@ -63,12 +76,6 @@ class MC4WP_Lite_Checkbox
 
 	}
 
-	public function get_options()
-	{
-		$options = MC4WP_Lite::instance()->get_options();
-		return $options['checkbox'];
-	}
-
 	public function on_init()
 	{
 		if(function_exists("wpcf7_add_shortcode")) {
@@ -79,7 +86,7 @@ class MC4WP_Lite_Checkbox
 
 	public function get_checkbox($args = array())
 	{
-		$opts = $this->get_options();
+		$opts = mc4wp_get_options('checkbox');
 		$label = isset($args['labels'][0]) ? $args['labels'][0] : $opts['label'];
 		$checked = $opts['precheck'] ? "checked" : '';
 		$content = "\n<!-- Checkbox by MailChimp for WordPress plugin v". MC4WP_LITE_VERSION ." - http://dannyvankooten.com/mailchimp-for-wordpress/ -->\n";
@@ -349,8 +356,8 @@ class MC4WP_Lite_Checkbox
 
 	public function subscribe($email, array $merge_vars = array())
 	{
-		$api = MC4WP_Lite::api();
-		$opts = $this->get_options();
+		$api = mc4wp_get_api();
+		$opts = mc4wp_get_options('checkbox');
 
 		$lists = $opts['lists'];
 		
