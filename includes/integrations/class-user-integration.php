@@ -1,50 +1,59 @@
 <?php
 
-// prevent direct file access
-if( ! defined( 'MC4WP_LITE_VERSION' ) ) {
-	header( 'Status: 403 Forbidden' );
-	header( 'HTTP/1.1 403 Forbidden' );
-	exit;
-}
+defined('ABSPATH') || exit;
 
-abstract class MC4WP_User_Integration extends MC4WP_Integration {
+/**
+ * Class MC4WP_User_Integration
+ *
+ * @access public
+ * @since 2.0
+ */
+abstract class MC4WP_User_Integration extends MC4WP_Integration
+{
+    /**
+     * @param WP_User $user
+     *
+     * @return array
+     */
+    protected function user_merge_vars(WP_User $user)
+    {
 
-	/**
-	 * @param WP_User $user
-	 *
-	 * @return array
-	 */
-	protected function user_merge_vars( WP_User $user ) {
+        // start with user_login as name, since that's always known
+        $data = [
+            'EMAIL' => $user->user_email,
+            'NAME'  => $user->user_login,
+        ];
 
-		// start with user_login as name, since that's always known
-		$merge_vars = array(
-			'NAME' => $user->user_login,
-		);
+        if ('' !== $user->first_name) {
+            $data['NAME']  = $user->first_name;
+            $data['FNAME'] = $user->first_name;
+        }
 
-		if( '' !== $user->first_name ) {
-			$merge_vars['NAME'] = $user->first_name;
-			$merge_vars['FNAME'] = $user->first_name;
-		}
+        if ('' !== $user->last_name) {
+            $data['LNAME'] = $user->last_name;
+        }
 
-		if( '' !== $user->last_name ) {
-			$merge_vars['LNAME'] = $user->last_name;
-		}
+        if ('' !== $user->first_name && '' !== $user->last_name) {
+            $data['NAME'] = sprintf('%s %s', $user->first_name, $user->last_name);
+        }
 
-		if( '' !== $user->first_name && '' !== $user->last_name ) {
-			$merge_vars['NAME'] = sprintf( '%s %s', $user->first_name, $user->last_name );
-		}
+        /**
+         * @since 3.0
+         * @deprecated 4.0 Use mc4wp_integration_user_data instead
+         * @param array $data
+         * @param WP_User $user
+         */
+        $data = (array) apply_filters('mc4wp_user_merge_vars', $data, $user);
 
-		/**
-		 * @filter `mc4wp_user_merge_vars`
-		 * @expects array
-		 * @param array $merge_vars
-		 * @param WP_User $user
-		 *
-		 * Use this to filter the merge vars of a user
-		 */
-		$merge_vars = (array) apply_filters( 'mc4wp_user_merge_vars', $merge_vars, $user );
+        /**
+         * Filters the data for user-related integrations
+         *
+         * @since 4.2
+         * @param array $data
+         * @param WP_User $user
+         */
+        $data = (array) apply_filters('mc4wp_integration_user_data', $data, $user);
 
-		return $merge_vars;
-	}
-
+        return $data;
+    }
 }
